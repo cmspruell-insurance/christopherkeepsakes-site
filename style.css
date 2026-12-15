@@ -41,6 +41,13 @@ img{max-width:100%}
   letter-spacing:.02em;
   font-weight:700;
 }
+.brand-logo{
+  display:block;
+  margin:0 auto;
+  height:170px;
+  width:auto;
+  max-width:82vw;
+}
 .brand-sub{
   margin:8px auto 0;
   max-width:34rem;

@@ -1,15 +1,17 @@
-/* Christopher Keepsakes — staged local build only. No trackers, no ads, no external assets. */
+/* Christopher Keepsakes — light G2 redesign (Dec 15, 2026).
+   Palette from the light G2 master: cream + rose gold, emerald as accent. */
 :root{
-  --cream:#fff8ee;
-  --cream-2:#f7ead2;
-  --paper:#fffdf8;
-  --gold:#b98a2f;
+  --cream:#fdf5ef;
+  --cream-2:#f7ead9;
+  --paper:#fffdf9;
+  --rose:#b76e79;
+  --rose-deep:#9e5a63;
+  --rose-soft:#e8c4c0;
   --gold-soft:#e8cf8f;
-  --green:#234434;
-  --burgundy:#7a1f2b;
-  --ink:#2b2118;
-  --muted:#6f6152;
-  --line:#e3d3b3;
+  --green:#0a3d2a;
+  --ink:#3e3835;
+  --muted:#7d6f66;
+  --line:#ecd9c8;
   --radius:18px;
 }
 *{box-sizing:border-box}
@@ -18,143 +20,156 @@ body{
   margin:0;
   background:var(--cream);
   color:var(--ink);
-  font-family:Verdana,Geneva,Tahoma,sans-serif;
+  font-family:'Jost',Verdana,Geneva,sans-serif;
   font-size:17px;
   line-height:1.55;
 }
-h1,h2,h3,.brand,.price{font-family:Georgia,'Times New Roman',Times,serif}
-a{color:var(--green)}
+h1,h2,h3,.price,.footer-brand{font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif}
+a{color:var(--rose-deep)}
 img{max-width:100%}
+.center{text-align:center}
 
-/* Header */
-.site-header{
-  background:var(--green);
-  color:var(--cream);
+/* Utility bar */
+.utility-bar{
+  background:var(--rose);
+  color:#fff;
   text-align:center;
-  padding:28px 18px 22px;
-  border-bottom:4px solid var(--gold);
+  font-size:.92rem;
+  letter-spacing:.04em;
+  padding:8px 14px;
 }
-.brand{
-  margin:0;
-  font-size:2.15rem;
-  line-height:1.1;
-  letter-spacing:.02em;
-  font-weight:700;
-}
-.brand-logo{
-  display:block;
-  margin:0 auto;
-  height:170px;
-  width:auto;
-  max-width:82vw;
-}
-.brand-sub{
-  margin:8px auto 0;
-  max-width:34rem;
-  color:var(--gold-soft);
-  font-size:1rem;
-}
-.occasion-nav{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  justify-content:center;
-  padding:14px 12px;
-  background:var(--cream-2);
+
+/* Header — slim, cream, horizontal lockup */
+.site-header{
+  background:var(--cream);
+  text-align:center;
+  padding:18px 16px 10px;
   border-bottom:1px solid var(--line);
 }
-.occasion-nav a{
-  display:inline-flex;
-  align-items:center;
-  min-height:48px;
-  padding:10px 18px;
-  border:1.5px solid var(--green);
-  border-radius:999px;
-  background:var(--paper);
-  color:var(--green);
-  font-weight:700;
+.brand-lockup{display:inline-block;line-height:0}
+.brand-logo-horizontal{
+  height:86px;
+  width:auto;
+  max-width:88vw;
+}
+.site-nav{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 22px;
+  justify-content:center;
+  padding:10px 0 6px;
+}
+.site-nav a{
+  color:var(--ink);
   text-decoration:none;
-}
-.occasion-nav a:active,.occasion-nav a:hover{background:var(--green);color:var(--cream)}
-
-main{max-width:1080px;margin:0 auto;padding:0 16px 40px}
-
-/* Hero */
-.hero{
-  margin:20px 0 8px;
-  background:var(--paper);
-  border:1.5px solid var(--line);
-  border-top:6px solid var(--burgundy);
-  border-radius:var(--radius);
-  padding:24px 20px;
-  text-align:center;
-}
-.hero .kicker{
-  margin:0 0 8px;
-  color:var(--burgundy);
-  font-weight:700;
-  letter-spacing:.08em;
+  font-weight:500;
+  letter-spacing:.06em;
   text-transform:uppercase;
   font-size:.85rem;
+  padding:8px 4px;
 }
-.hero h2{margin:0 0 10px;font-size:1.9rem;line-height:1.2;color:var(--green)}
-.hero p{margin:0 auto 12px;max-width:38rem}
-.order-by{
-  background:#fdf1ec;
-  border:1.5px dashed var(--burgundy);
-  border-radius:12px;
-  padding:14px 16px;
-  margin:16px auto 6px;
-  max-width:38rem;
-  text-align:left;
-}
-.order-by strong{color:var(--burgundy)}
-.order-by ul{margin:8px 0 0;padding-left:20px}
-.hero .next-up{color:var(--muted);font-size:.98rem;margin-top:14px}
-.hero .next-up strong{color:var(--burgundy)}
+.site-nav a:hover{color:var(--rose-deep)}
 
-/* Occasion sections */
-.occasion{padding:28px 0 4px}
-.occasion h2{
-  margin:0 0 6px;
-  font-size:1.65rem;
-  color:var(--green);
-  border-bottom:2px solid var(--gold-soft);
-  padding-bottom:8px;
+main{max-width:1080px;margin:0 auto;padding:0 16px 40px}
+section h2{font-size:1.9rem;line-height:1.15;color:var(--ink);margin:0 0 8px;font-weight:600}
+.eyebrow{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-style:italic;
+  font-size:1.25rem;
+  color:var(--rose);
+  margin:0 0 4px;
 }
-.occasion .occasion-note{margin:0 0 14px;color:var(--muted);max-width:44rem}
-.occasion-links{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.occasion-links a{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  min-height:52px;
-  padding:12px 16px;
-  background:var(--paper);
-  border:1.5px solid var(--line);
-  border-radius:12px;
-  text-decoration:none;
-  color:var(--ink);
-  font-weight:700;
-}
-.occasion-links a span:last-child{color:var(--burgundy);white-space:nowrap}
 
-/* Product cards */
-.catalog{padding-top:28px}
-.catalog>h2{
-  margin:0 0 6px;
-  font-size:1.65rem;
-  color:var(--green);
-  border-bottom:2px solid var(--gold-soft);
-  padding-bottom:8px;
-}
-.catalog>.catalog-note{margin:0 0 18px;color:var(--muted)}
-.cards{
+/* Hero — split, light */
+.hero{
   display:grid;
   grid-template-columns:1fr;
-  gap:20px;
+  gap:22px;
+  align-items:center;
+  padding:30px 0 10px;
 }
+.hero h1{
+  font-size:2.5rem;
+  line-height:1.08;
+  font-weight:600;
+  margin:0 0 14px;
+  color:var(--ink);
+}
+.hero-sub{font-size:1.12rem;margin:0 0 18px;max-width:30rem}
+.hero-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:54px;
+  padding:14px 30px;
+  border-radius:999px;
+  background:var(--rose);
+  color:#fff;
+  font-weight:600;
+  font-size:1.05rem;
+  letter-spacing:.03em;
+  text-decoration:none;
+}
+.hero-button:hover{background:var(--rose-deep)}
+.hero-button.light{background:var(--cream);color:var(--rose-deep)}
+.hero-line{color:var(--muted);font-style:italic;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.15rem}
+.hero-images{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hero-images img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius);aspect-ratio:4/5}
+
+/* Trust band */
+.trust-band{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin:26px 0 8px;
+  padding:20px 6px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.trust-item{text-align:center;padding:0 6px}
+.trust-item strong{
+  display:block;
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:1.2rem;
+  color:var(--rose-deep);
+}
+.trust-item span{font-size:.92rem;color:var(--muted)}
+
+/* Recipient tiles */
+.recipients{padding:26px 0 4px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{
+  position:relative;
+  display:block;
+  border-radius:var(--radius);
+  overflow:hidden;
+  text-decoration:none;
+  aspect-ratio:4/3;
+}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile span{
+  position:absolute;
+  left:0;right:0;bottom:0;
+  padding:22px 14px 12px;
+  color:#fff;
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:1.3rem;
+  font-weight:600;
+  background:linear-gradient(transparent,rgba(43,30,25,.72));
+}
+
+/* Catalog sections */
+.catalog{padding-top:30px}
+.catalog>h2{
+  margin:0 0 6px;
+  font-size:1.9rem;
+  color:var(--ink);
+  border-bottom:2px solid var(--rose-soft);
+  padding-bottom:8px;
+}
+.catalog>.catalog-note,.catalog-note{margin:0 0 18px;color:var(--muted)}
+.catalog-note.center{margin-top:14px}
+.cards{display:grid;grid-template-columns:1fr;gap:20px}
 .card{
   background:var(--paper);
   border:1.5px solid var(--line);
@@ -165,7 +180,7 @@ main{max-width:1080px;margin:0 auto;padding:0 16px 40px}
 }
 .photo-placeholder{
   aspect-ratio:4/3;
-  background:linear-gradient(150deg,var(--cream-2),#efe0bd);
+  background:linear-gradient(150deg,var(--cream-2),#f3e2cd);
   border-bottom:1.5px solid var(--line);
   display:flex;
   flex-direction:column;
@@ -174,17 +189,29 @@ main{max-width:1080px;margin:0 auto;padding:0 16px 40px}
   text-align:center;
   padding:22px;
   gap:8px;
-  color:var(--green);
+  color:var(--rose-deep);
 }
-.photo-placeholder .photo-name{font-family:Georgia,'Times New Roman',serif;font-size:1.25rem;font-weight:700}
+.photo-placeholder .photo-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.3rem;font-weight:600}
 .photo-placeholder .photo-note{font-size:.85rem;color:var(--muted);max-width:18rem}
+.card-photo{width:100%;height:auto;display:block}
 .card-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
-.card h3{margin:0;font-size:1.35rem;line-height:1.25;color:var(--ink)}
-.recipient{margin:0;color:var(--burgundy);font-weight:700}
-.price{margin:0;font-size:1.5rem;color:var(--green);font-weight:700}
+.card h3{margin:0;font-size:1.45rem;line-height:1.2;color:var(--ink);font-weight:600}
+.badge{
+  align-self:flex-start;
+  background:var(--rose);
+  color:#fff;
+  font-size:.75rem;
+  font-weight:600;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  padding:4px 10px;
+  border-radius:999px;
+}
+.recipient{margin:0;color:var(--rose-deep);font-weight:600}
+.price{margin:0;font-size:1.55rem;color:var(--ink);font-weight:700}
 .message-card{
   background:var(--cream);
-  border-left:4px solid var(--gold);
+  border-left:4px solid var(--rose);
   border-radius:0 10px 10px 0;
   padding:10px 12px;
   margin:0;
@@ -197,16 +224,8 @@ main{max-width:1080px;margin:0 auto;padding:0 16px 40px}
   color:var(--muted);
   margin-bottom:2px;
 }
-.message-card .message-version{font-family:Georgia,'Times New Roman',serif;font-size:1.15rem;font-style:italic}
+.message-card .message-version{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.2rem;font-style:italic}
 .desc{margin:0}
-.saved-message{
-  border:1.5px dashed var(--gold);
-  border-radius:10px;
-  padding:10px 12px;
-  color:var(--muted);
-  font-size:.95rem;
-  background:#fffdf4;
-}
 .buy-row{margin-top:auto;padding-top:6px}
 .buy-button{
   display:flex;
@@ -216,45 +235,110 @@ main{max-width:1080px;margin:0 auto;padding:0 16px 40px}
   min-height:56px;
   padding:14px 18px;
   border-radius:12px;
-  background:var(--burgundy);
+  background:var(--rose);
   color:#fff;
   font-size:1.1rem;
-  font-weight:700;
+  font-weight:600;
   text-decoration:none;
   text-align:center;
 }
-.buy-button:active,.buy-button:hover{background:var(--green)}
+.buy-button:hover{background:var(--rose-deep)}
 .buy-note{margin:8px 0 0;font-size:.85rem;color:var(--muted);text-align:center}
 .occasion-tags{margin:0;font-size:.88rem;color:var(--muted)}
-.occasion-tags strong{color:var(--green)}
+.occasion-tags strong{color:var(--rose-deep)}
 
-/* Footer */
-.site-footer{
+/* The Card Is the Gift */
+.card-feature{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:22px;
+  align-items:center;
+  background:#fbeeea;
+  border:1.5px solid var(--rose-soft);
+  border-radius:var(--radius);
+  padding:26px 22px;
+  margin-top:36px;
+}
+.card-feature-media img{width:100%;border-radius:12px;display:block}
+.full-card{
+  margin:14px 0;
+  padding:16px 18px;
+  background:var(--paper);
+  border-left:4px solid var(--rose);
+  border-radius:0 12px 12px 0;
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:1.3rem;
+  font-style:italic;
+  line-height:1.4;
+}
+
+/* Memorial — emerald accent section */
+.memorial{
   background:var(--green);
-  color:var(--cream);
+  border-radius:var(--radius);
+  padding:30px 22px 34px;
+  margin-top:36px;
+}
+.memorial h2{color:#fdf5ef;border-bottom:2px solid var(--gold-soft)}
+.memorial .eyebrow{color:var(--gold-soft)}
+.memorial .section-intro{color:#e9e2d2;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.25rem;margin:0 0 18px}
+
+/* Story / guarantee / email */
+.story,.guarantee{padding-top:34px;max-width:44rem}
+.email-band{
+  margin-top:36px;
+  background:var(--rose);
+  color:#fff;
+  border-radius:var(--radius);
   text-align:center;
-  padding:26px 18px 30px;
-  border-top:4px solid var(--gold);
+  padding:28px 22px;
 }
-.site-footer p{margin:0 auto 8px;max-width:38rem}
-.site-footer .footer-brand{font-family:Georgia,'Times New Roman',serif;font-size:1.3rem;color:var(--gold-soft)}
-.site-footer .fine{font-size:.9rem;color:#d9e2d4}
+.email-band h2{color:#fff}
+.email-band p{margin:0 auto 14px;max-width:34rem}
 
-/* Wider screens */
-@media (min-width:640px){
-  .cards{grid-template-columns:1fr 1fr}
-  .brand{font-size:2.6rem}
-  .hero h2{font-size:2.3rem}
-}
-@media (min-width:960px){
-  .cards{grid-template-columns:1fr 1fr 1fr}
-  .occasion-links{grid-template-columns:1fr 1fr}
-}
-
-.card-photo{width:100%;height:auto;display:block}
+/* Gallery */
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
 .gallery-item{margin:0}
 .gallery-item img{width:100%;height:auto;display:block;border-radius:10px}
 .gallery-item figcaption{margin-top:6px;font-size:.9rem;line-height:1.35}
-.gallery-item figcaption strong{display:block}
+.gallery-item figcaption strong{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.05rem}
 .gallery-item figcaption span{color:var(--muted)}
+
+/* Footer — emerald */
+.site-footer{
+  background:var(--green);
+  color:#fdf5ef;
+  text-align:center;
+  padding:30px 18px 34px;
+  border-top:4px solid var(--rose);
+  margin-top:44px;
+}
+.site-footer p{margin:0 auto 10px;max-width:38rem}
+.footer-mark{width:64px;height:64px;border-radius:14px;margin-bottom:8px}
+.site-footer .footer-brand{font-size:1.5rem;color:var(--gold-soft);margin-bottom:4px}
+.family-block{margin:20px auto 6px;max-width:34rem}
+.family-heading{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:1.25rem;
+  color:var(--gold-soft);
+  margin:0 0 8px;
+}
+.family-block ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.family-block a{color:#fdf5ef;text-decoration:none;border-bottom:1px dotted var(--gold-soft)}
+.family-block a:hover{color:var(--gold-soft)}
+.site-footer .fine{font-size:.9rem;color:#cfd8cc}
+
+/* Wider screens */
+@media (min-width:640px){
+  .cards{grid-template-columns:1fr 1fr}
+  .tiles{grid-template-columns:repeat(3,1fr)}
+  .trust-band{grid-template-columns:repeat(4,1fr)}
+  .hero{grid-template-columns:1.05fr 1fr}
+  .hero h1{font-size:3rem}
+  .card-feature{grid-template-columns:1fr 1.1fr}
+  .brand-logo-horizontal{height:104px}
+}
+@media (min-width:960px){
+  .cards{grid-template-columns:1fr 1fr 1fr}
+  .memorial .cards{grid-template-columns:1fr 1fr}
+}

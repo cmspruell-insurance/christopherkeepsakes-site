@@ -9,6 +9,7 @@
   --rose-soft:#e8c4c0;
   --gold-soft:#e8cf8f;
   --green:#0a3d2a;
+  --green-deep:#06301f;
   --ink:#3e3835;
   --muted:#7d6f66;
   --line:#ecd9c8;
@@ -31,8 +32,8 @@ img{max-width:100%}
 
 /* Utility bar */
 .utility-bar{
-  background:var(--rose);
-  color:#fff;
+  background:var(--green);
+  color:var(--cream);
   text-align:center;
   font-size:.92rem;
   letter-spacing:.04em;
@@ -103,15 +104,15 @@ section h2{font-size:1.9rem;line-height:1.15;color:var(--ink);margin:0 0 8px;fon
   min-height:54px;
   padding:14px 30px;
   border-radius:999px;
-  background:var(--rose);
-  color:#fff;
+  background:var(--green);
+  color:var(--cream);
   font-weight:600;
   font-size:1.05rem;
   letter-spacing:.03em;
   text-decoration:none;
 }
-.hero-button:hover{background:var(--rose-deep)}
-.hero-button.light{background:var(--cream);color:var(--rose-deep)}
+.hero-button:hover{background:var(--green-deep)}
+.hero-button.light{background:var(--cream);color:var(--green)}
 .hero-line{color:var(--muted);font-style:italic;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.15rem}
 .hero-images{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .hero-images img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius);aspect-ratio:4/5}
@@ -178,21 +179,6 @@ section h2{font-size:1.9rem;line-height:1.15;color:var(--ink);margin:0 0 8px;fon
   display:flex;
   flex-direction:column;
 }
-.photo-placeholder{
-  aspect-ratio:4/3;
-  background:linear-gradient(150deg,var(--cream-2),#f3e2cd);
-  border-bottom:1.5px solid var(--line);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:22px;
-  gap:8px;
-  color:var(--rose-deep);
-}
-.photo-placeholder .photo-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.3rem;font-weight:600}
-.photo-placeholder .photo-note{font-size:.85rem;color:var(--muted);max-width:18rem}
 .card-photo{width:100%;height:auto;display:block}
 .card-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
 .card h3{margin:0;font-size:1.45rem;line-height:1.2;color:var(--ink);font-weight:600}
@@ -235,14 +221,14 @@ section h2{font-size:1.9rem;line-height:1.15;color:var(--ink);margin:0 0 8px;fon
   min-height:56px;
   padding:14px 18px;
   border-radius:12px;
-  background:var(--rose);
-  color:#fff;
+  background:var(--green);
+  color:var(--cream);
   font-size:1.1rem;
   font-weight:600;
   text-decoration:none;
   text-align:center;
 }
-.buy-button:hover{background:var(--rose-deep)}
+.buy-button:hover{background:var(--green-deep)}
 .buy-note{margin:8px 0 0;font-size:.85rem;color:var(--muted);text-align:center}
 .occasion-tags{margin:0;font-size:.88rem;color:var(--muted)}
 .occasion-tags strong{color:var(--rose-deep)}
@@ -287,8 +273,8 @@ section h2{font-size:1.9rem;line-height:1.15;color:var(--ink);margin:0 0 8px;fon
 .story,.guarantee{padding-top:34px;max-width:44rem}
 .email-band{
   margin-top:36px;
-  background:var(--rose);
-  color:#fff;
+  background:var(--green);
+  color:var(--cream);
   border-radius:var(--radius);
   text-align:center;
   padding:28px 22px;

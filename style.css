@@ -250,3 +250,11 @@ main{max-width:1080px;margin:0 auto;padding:0 16px 40px}
   .cards{grid-template-columns:1fr 1fr 1fr}
   .occasion-links{grid-template-columns:1fr 1fr}
 }
+
+.card-photo{width:100%;height:auto;display:block}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.gallery-item{margin:0}
+.gallery-item img{width:100%;height:auto;display:block;border-radius:10px}
+.gallery-item figcaption{margin-top:6px;font-size:.9rem;line-height:1.35}
+.gallery-item figcaption strong{display:block}
+.gallery-item figcaption span{color:var(--muted)}

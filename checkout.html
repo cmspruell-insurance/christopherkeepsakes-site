@@ -72,31 +72,62 @@
   </main>
 <script>
 (function () {
-  var LINKS = {
-    "vflu8emh1s": "https://buy.stripe.com/9B614o8yvbV68lR5Z10oM05",
-    "wife-interlocking": "https://buy.stripe.com/9B614o8yvbV68lR5Z10oM05",
-    "i8cwoq8t9h": "https://buy.stripe.com/14A6oI9Cz9MY1Xt2MP0oM06",
-    "custom-name": "https://buy.stripe.com/14A6oI9Cz9MY1Xt2MP0oM06",
-    "qo3f378pk9": "https://buy.stripe.com/6oU9AUg0X4sE7hNcnp0oM07",
-    "photo-heart": "https://buy.stripe.com/6oU9AUg0X4sE7hNcnp0oM07",
-    "hpq5qtcqwb": "https://buy.stripe.com/14AaEYcOL3oAcC7drt0oM0i",
-    "rose-box": "https://buy.stripe.com/14AaEYcOL3oAcC7drt0oM0i",
-    "fidqbdjkjw": "https://buy.stripe.com/dRm8wQcOLbV631xafh0oM09",
-    "mom-in-heaven": "https://buy.stripe.com/dRm8wQcOLbV631xafh0oM09",
-    "utwoq6imfn": "https://buy.stripe.com/3cIbJ2aGDf7iby3drt0oM0a",
-    "dad-in-heaven": "https://buy.stripe.com/3cIbJ2aGDf7iby3drt0oM0a"
+  var PRODUCTS = {
+    "vflu8emh1s": { name: "To My Wife — Interlocking Hearts Necklace", price: 49.99, link: "https://buy.stripe.com/9B614o8yvbV68lR5Z10oM05" },
+    "wife-interlocking": { name: "To My Wife — Interlocking Hearts Necklace", price: 49.99, link: "https://buy.stripe.com/9B614o8yvbV68lR5Z10oM05" },
+    "i8cwoq8t9h": { name: "Custom Name Necklace", price: 49.99, link: "https://buy.stripe.com/14A6oI9Cz9MY1Xt2MP0oM06" },
+    "custom-name": { name: "Custom Name Necklace", price: 49.99, link: "https://buy.stripe.com/14A6oI9Cz9MY1Xt2MP0oM06" },
+    "qo3f378pk9": { name: "Photo Heart Necklace", price: 49.99, link: "https://buy.stripe.com/6oU9AUg0X4sE7hNcnp0oM07" },
+    "photo-heart": { name: "Photo Heart Necklace", price: 49.99, link: "https://buy.stripe.com/6oU9AUg0X4sE7hNcnp0oM07" },
+    "hpq5qtcqwb": { name: "To My Soulmate — Love Knot Necklace with Rotating Rose Gift Box", price: 49.95, link: "https://buy.stripe.com/14AaEYcOL3oAcC7drt0oM0i" },
+    "rose-box": { name: "To My Soulmate — Love Knot Necklace with Rotating Rose Gift Box", price: 49.95, link: "https://buy.stripe.com/14AaEYcOL3oAcC7drt0oM0i" },
+    "fidqbdjkjw": { name: "To My Mom in Heaven — Forever Love Necklace", price: 49.99, link: "https://buy.stripe.com/dRm8wQcOLbV631xafh0oM09" },
+    "mom-in-heaven": { name: "To My Mom in Heaven — Forever Love Necklace", price: 49.99, link: "https://buy.stripe.com/dRm8wQcOLbV631xafh0oM09" },
+    "utwoq6imfn": { name: "To My Dad in Heaven — Love Knot Necklace", price: 49.99, link: "https://buy.stripe.com/3cIbJ2aGDf7iby3drt0oM0a" },
+    "dad-in-heaven": { name: "To My Dad in Heaven — Love Knot Necklace", price: 49.99, link: "https://buy.stripe.com/3cIbJ2aGDf7iby3drt0oM0a" }
   };
-  var PARAMS = ["product_id", "item_id", "retailer_id", "content_id", "id"];
   var qs = new URLSearchParams(window.location.search);
-  var target = null;
-  for (var i = 0; i < PARAMS.length && !target; i++) {
-    var v = qs.get(PARAMS[i]);
-    if (v && LINKS.hasOwnProperty(v)) target = LINKS[v];
+  var items = [];
+  // Meta Shops format: products=<id>:<qty>[,<id>:<qty>]
+  var raw = qs.get("products");
+  if (raw) {
+    raw.split(",").forEach(function (part) {
+      var bits = part.split(":");
+      var id = (bits[0] || "").trim();
+      var qty = parseInt(bits[1], 10) || 1;
+      if (PRODUCTS.hasOwnProperty(id)) items.push({ p: PRODUCTS[id], qty: qty });
+    });
   }
-  // Brief pause so the message is seen, then redirect.
-  setTimeout(function () {
-    window.location.replace(target || "https://christopherkeepsakes.com/");
-  }, 600);
+  // Singular formats: product_id / item_id / retailer_id / content_id / id
+  if (!items.length) {
+    var PARAMS = ["product_id", "item_id", "retailer_id", "content_id", "id"];
+    for (var i = 0; i < PARAMS.length && !items.length; i++) {
+      var v = qs.get(PARAMS[i]);
+      if (v && PRODUCTS.hasOwnProperty(v)) items.push({ p: PRODUCTS[v], qty: 1 });
+    }
+  }
+  if (!items.length) {
+    setTimeout(function () { window.location.replace("https://christopherkeepsakes.com/"); }, 600);
+    return;
+  }
+  if (items.length === 1 && items[0].qty === 1) {
+    var target = items[0].p.link;
+    setTimeout(function () { window.location.replace(target); }, 600);
+    return;
+  }
+  // Multi-item cart: show the cart exactly as Meta sent it, each piece
+  // checked out through its own secure Stripe link (shipping included).
+  var main = document.querySelector("main.card");
+  var html = '<img src="logo-horizontal.png" alt="Christopher Keepsakes"><h1>Your keepsakes</h1>';
+  var total = 0;
+  items.forEach(function (it) {
+    var line = it.p.price * it.qty;
+    total += line;
+    html += '<p style="margin:14px 0 4px"><strong>' + it.qty + ' × ' + it.p.name + '</strong><br>$' + line.toFixed(2) + '</p>'
+      + '<p><a href="' + it.p.link + '" style="display:inline-block;background:#146B45;color:#fff;padding:10px 22px;border-radius:999px;text-decoration:none;font-weight:500">Check out this piece securely</a></p>';
+  });
+  html += '<p style="margin-top:18px"><strong>Cart total: $' + total.toFixed(2) + '</strong><br>Each keepsake is checked out individually — shipping is included in every price.</p>';
+  main.innerHTML = html;
 })();
 </script>
 </body>

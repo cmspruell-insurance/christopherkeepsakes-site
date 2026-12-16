@@ -104,14 +104,14 @@ section h2{font-size:1.9rem;line-height:1.15;color:var(--ink);margin:0 0 8px;fon
   min-height:54px;
   padding:14px 30px;
   border-radius:999px;
-  background:var(--green);
+  background:#146B45;
   color:var(--cream);
   font-weight:600;
   font-size:1.05rem;
   letter-spacing:.03em;
   text-decoration:none;
 }
-.hero-button:hover{background:var(--green-deep)}
+.hero-button:hover{background:#0F5537}
 .hero-button.light{background:var(--cream);color:var(--green)}
 .hero-line{color:var(--muted);font-style:italic;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.15rem}
 .hero-images{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -221,14 +221,14 @@ section h2{font-size:1.9rem;line-height:1.15;color:var(--ink);margin:0 0 8px;fon
   min-height:56px;
   padding:14px 18px;
   border-radius:12px;
-  background:var(--green);
+  background:#146B45;
   color:var(--cream);
   font-size:1.1rem;
   font-weight:600;
   text-decoration:none;
   text-align:center;
 }
-.buy-button:hover{background:var(--green-deep)}
+.buy-button:hover{background:#0F5537}
 .buy-note{margin:8px 0 0;font-size:.85rem;color:var(--muted);text-align:center}
 .occasion-tags{margin:0;font-size:.88rem;color:var(--muted)}
 .occasion-tags strong{color:var(--rose-deep)}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Christopher Keepsakes — Checkout</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#faf5ee;
+    --cream-deep:#f3e9dc;
+    --rose:#b76e79;
+    --rose-deep:#9d5561;
+    --ink:#4a3a36;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Jost',sans-serif;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+  .card{
+    text-align:center;
+    max-width:420px;
+    width:100%;
+    background:#fffdf9;
+    border:1px solid var(--cream-deep);
+    border-radius:18px;
+    padding:44px 32px 38px;
+    box-shadow:0 12px 40px rgba(157,85,97,.12);
+  }
+  .card img{max-width:260px;width:100%;height:auto;display:block;margin:0 auto 22px}
+  h1{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:600;
+    font-size:1.9rem;
+    color:var(--rose-deep);
+    margin-bottom:10px;
+  }
+  p{font-size:1rem;line-height:1.55;color:var(--ink)}
+  .dots span{
+    display:inline-block;
+    width:7px;height:7px;border-radius:50%;
+    background:var(--rose);
+    margin:18px 3px 0;
+    animation:pulse 1.2s infinite ease-in-out;
+  }
+  .dots span:nth-child(2){animation-delay:.15s}
+  .dots span:nth-child(3){animation-delay:.3s}
+  @keyframes pulse{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+  a{color:var(--rose-deep)}
+</style>
+</head>
+<body>
+  <main class="card">
+    <img src="logo-horizontal.png" alt="Christopher Keepsakes">
+    <h1>Taking you to your keepsake…</h1>
+    <p>One moment while we bring up secure checkout for your piece.</p>
+    <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    <noscript>
+      <p style="margin-top:18px">Please <a href="https://christopherkeepsakes.com/">visit our shop</a> to complete your purchase.</p>
+    </noscript>
+  </main>
+<script>
+(function () {
+  var LINKS = {
+    "vflu8emh1s": "https://buy.stripe.com/9B614o8yvbV68lR5Z10oM05",
+    "wife-interlocking": "https://buy.stripe.com/9B614o8yvbV68lR5Z10oM05",
+    "i8cwoq8t9h": "https://buy.stripe.com/14A6oI9Cz9MY1Xt2MP0oM06",
+    "custom-name": "https://buy.stripe.com/14A6oI9Cz9MY1Xt2MP0oM06",
+    "qo3f378pk9": "https://buy.stripe.com/6oU9AUg0X4sE7hNcnp0oM07",
+    "photo-heart": "https://buy.stripe.com/6oU9AUg0X4sE7hNcnp0oM07",
+    "hpq5qtcqwb": "https://buy.stripe.com/14AaEYcOL3oAcC7drt0oM0i",
+    "rose-box": "https://buy.stripe.com/14AaEYcOL3oAcC7drt0oM0i",
+    "fidqbdjkjw": "https://buy.stripe.com/dRm8wQcOLbV631xafh0oM09",
+    "mom-in-heaven": "https://buy.stripe.com/dRm8wQcOLbV631xafh0oM09",
+    "utwoq6imfn": "https://buy.stripe.com/3cIbJ2aGDf7iby3drt0oM0a",
+    "dad-in-heaven": "https://buy.stripe.com/3cIbJ2aGDf7iby3drt0oM0a"
+  };
+  var PARAMS = ["product_id", "item_id", "retailer_id", "content_id", "id"];
+  var qs = new URLSearchParams(window.location.search);
+  var target = null;
+  for (var i = 0; i < PARAMS.length && !target; i++) {
+    var v = qs.get(PARAMS[i]);
+    if (v && LINKS.hasOwnProperty(v)) target = LINKS[v];
+  }
+  // Brief pause so the message is seen, then redirect.
+  setTimeout(function () {
+    window.location.replace(target || "https://christopherkeepsakes.com/");
+  }, 600);
+})();
+</script>
+</body>
+</html>

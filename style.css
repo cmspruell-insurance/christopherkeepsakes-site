@@ -416,3 +416,5 @@ section h2{font-size:1.9rem;line-height:1.15;color:var(--ink);margin:0 0 8px;fon
   .cards{grid-template-columns:1fr 1fr 1fr}
   .memorial .cards{grid-template-columns:1fr 1fr}
 }
+.gc-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 4px}
+.gc-row .buy-button{flex:0 1 auto}

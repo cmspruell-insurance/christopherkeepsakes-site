@@ -255,6 +255,7 @@ section h2{font-size:1.9rem;line-height:1.15;color:var(--ink);margin:0 0 8px;fon
 }
 .buy-button:hover{background:#0F5537}
 .buy-note{margin:8px 0 0;font-size:.85rem;color:var(--muted);text-align:center}
+.financing-note{margin:2px 0 0;font-size:.85rem;color:var(--muted)}
 .occasion-tags{margin:0;font-size:.88rem;color:var(--muted)}
 .occasion-tags strong{color:var(--rose-deep)}
 
